@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ff14608c8d65f1408f8b1b4fa3f86a5, type: 3}
   m_Name: FlameMagic_Rank1
   m_EditorClassIdentifier: Assembly-CSharp::MagicData
-  m_MagicName: 
+  m_MagicName: Flame
   m_Attribute: 0
-  m_Rank: 0
+  m_Rank: 1
   Power: 10
   Speed: 5
   Range: 10
