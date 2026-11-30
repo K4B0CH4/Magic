@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(
@@ -12,13 +13,15 @@ public class MagicData : ScriptableObject
 
     public Magic.MagicAttribute m_Attribute;
 
-    public Magic.MagicRank m_Rank;
-
     [Header("基本性能")]
     public float Power = 10.0f;
 
     public float Speed = 5.0f;
 
     public float Range = 10.0f;
+
+    [Header("ランク別エフェクト設定")]
+    public List<MagicEffectData> m_EffectDataList
+           = new List<MagicEffectData>();
 
 }
