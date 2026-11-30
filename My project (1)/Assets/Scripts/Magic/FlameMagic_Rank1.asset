@@ -20,36 +20,26 @@ MonoBehaviour:
   m_EffectDataList:
   - m_Rank: 1
     m_MagicCircleEffect: {fileID: 11400000, guid: 9f6fc84272563e642ba33283d4dba30d, type: 2}
-    m_MagicCircleScale: 1
-    m_MagicCirclePlaySpeed: 1
-    m_MagicBodyEffect: {fileID: 0}
-    m_MagicBodyScale: 1
-    m_MagicBodyPlaySpeed: 1
+    m_MagicCircleStartDelayFrames: 0
+    m_MagicCircleScale: 0
+    m_MagicCirclePlaySpeed: 0
   - m_Rank: 2
     m_MagicCircleEffect: {fileID: 11400000, guid: 0be67723a73e0c2439876cfc0cdeb351, type: 2}
-    m_MagicCircleScale: 1
-    m_MagicCirclePlaySpeed: 1
-    m_MagicBodyEffect: {fileID: 0}
-    m_MagicBodyScale: 1
-    m_MagicBodyPlaySpeed: 1
+    m_MagicCircleStartDelayFrames: 0
+    m_MagicCircleScale: 20
+    m_MagicCirclePlaySpeed: 0
   - m_Rank: 3
     m_MagicCircleEffect: {fileID: 11400000, guid: bf63b99e776570e46bcf6a24fd00a42f, type: 2}
-    m_MagicCircleScale: 1
-    m_MagicCirclePlaySpeed: 1
-    m_MagicBodyEffect: {fileID: 0}
-    m_MagicBodyScale: 1
-    m_MagicBodyPlaySpeed: 1
+    m_MagicCircleStartDelayFrames: 0
+    m_MagicCircleScale: 20
+    m_MagicCirclePlaySpeed: 40
   - m_Rank: 4
     m_MagicCircleEffect: {fileID: 0}
+    m_MagicCircleStartDelayFrames: 0
     m_MagicCircleScale: 1
     m_MagicCirclePlaySpeed: 1
-    m_MagicBodyEffect: {fileID: 0}
-    m_MagicBodyScale: 1
-    m_MagicBodyPlaySpeed: 1
   - m_Rank: 5
     m_MagicCircleEffect: {fileID: 0}
+    m_MagicCircleStartDelayFrames: 0
     m_MagicCircleScale: 1
     m_MagicCirclePlaySpeed: 1
-    m_MagicBodyEffect: {fileID: 0}
-    m_MagicBodyScale: 1
-    m_MagicBodyPlaySpeed: 1
