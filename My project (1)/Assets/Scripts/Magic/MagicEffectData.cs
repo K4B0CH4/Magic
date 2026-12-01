@@ -15,6 +15,10 @@ public class MagicEffectData
     [Min(0)]
     public int m_MagicCircleStartDelayFrames = 0;
 
+    [Header("“WŠJŠ®—¹‚Ü‚Å‚ÌŽžŠÔ")]
+    [Min(0)]
+    public int m_MagicCircleExpandDurationFrames = 0;
+
     public float m_MagicCircleScale = 1.0f;
 
     public float m_MagicCirclePlaySpeed = 1.0f;
