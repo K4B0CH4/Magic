@@ -14,11 +14,15 @@ public class MagicCircleController : MonoBehaviour
     [SerializeField]
     private Transform m_MagicCircleRoot;
 
-    // 再生中の魔法陣エミッター
+    // 再生中のエミッター
     private readonly List<EffekseerEmitter> m_ActiveEmitters
         = new List<EffekseerEmitter>();
 
-    // 魔法陣の再生コルーチン
+    // フェードアウト中のエミッター
+    private readonly List<EffekseerEmitter> m_FadingEmitters
+        = new List<EffekseerEmitter>();
+
+    // 再生コルーチン
     private Coroutine m_PlayMagicCircleCoroutine;
 
     // 魔法陣を再生
@@ -36,10 +40,9 @@ public class MagicCircleController : MonoBehaviour
             return;
         }
 
-        // 前回の魔法陣を停止
+        // 前回の魔法陣をフェードアウト
         StopMagicCircle();
 
-        // 段階的な再生を開始
         m_PlayMagicCircleCoroutine =
             StartCoroutine(PlayMagicCircleRoutine(targetRank));
     }
@@ -52,12 +55,10 @@ public class MagicCircleController : MonoBehaviour
             ? m_MagicCircleRoot
             : transform;
 
-        // 再生開始時のフレーム
         int startFrame = Time.frameCount;
 
         int rankValue = Mathf.Clamp((int)targetRank, 1, 5);
 
-        // 指定ランクまでの魔法陣を順番に確認
         for (int rank = 1; rank <= rankValue; rank++)
         {
             MagicEffectData effectData =
@@ -71,7 +72,6 @@ public class MagicCircleController : MonoBehaviour
                 continue;
             }
 
-            // 指定フレームまで待機
             int delayFrames =
                 Mathf.Max(0, effectData.m_MagicCircleStartDelayFrames);
 
@@ -80,43 +80,39 @@ public class MagicCircleController : MonoBehaviour
                 yield return null;
             }
 
-            // エフェクト用GameObjectを生成
             GameObject effectObject =
                 new GameObject($"MagicCircle_Rank{rank}");
 
             effectObject.transform.SetParent(root, false);
-
             effectObject.transform.localPosition = Vector3.zero;
             effectObject.transform.localRotation = Quaternion.identity;
 
             effectObject.transform.localScale =
                 Vector3.one * effectData.m_MagicCircleScale;
 
-            // EffekseerEmitterを追加
             EffekseerEmitter emitter =
                 effectObject.AddComponent<EffekseerEmitter>();
 
             emitter.EmitterScale = EffekseerEmitterScale.Local;
             emitter.speed = effectData.m_MagicCirclePlaySpeed;
 
-            // エフェクト再生
             emitter.Play(effectData.m_MagicCircleEffect);
 
             m_ActiveEmitters.Add(emitter);
         }
     }
 
-    // 魔法陣を停止
+    // 魔法陣をフェードアウト
     public void StopMagicCircle()
     {
-        // 待機中の再生処理を停止
+        // 待機中の再生を停止
         if (m_PlayMagicCircleCoroutine != null)
         {
             StopCoroutine(m_PlayMagicCircleCoroutine);
             m_PlayMagicCircleCoroutine = null;
         }
 
-        // 再生中のエフェクトを停止
+        // 再生中のエフェクトにトリガーを送信
         foreach (EffekseerEmitter emitter in m_ActiveEmitters)
         {
             if (emitter == null)
@@ -124,34 +120,69 @@ public class MagicCircleController : MonoBehaviour
                 continue;
             }
 
-            emitter.Stop();
-            Destroy(emitter.gameObject);
+            emitter.SendTrigger(0);
+
+            // フェードアウト管理へ移動
+            m_FadingEmitters.Add(emitter);
         }
 
+        // 再生中リストを空にする
         m_ActiveEmitters.Clear();
     }
 
-    // 再生終了したエミッターを整理
-    private void Update()
+    // 終了したエミッターを整理
+    private void CleanupEmitters(
+        List<EffekseerEmitter> emitters)
     {
-        for (int i = m_ActiveEmitters.Count - 1; i >= 0; i--)
+        for (int i = emitters.Count - 1; i >= 0; i--)
         {
-            EffekseerEmitter emitter = m_ActiveEmitters[i];
+            EffekseerEmitter emitter = emitters[i];
 
-            if (emitter == null || !emitter.exists)
+            if (emitter == null)
             {
-                if (emitter != null)
-                {
-                    Destroy(emitter.gameObject);
-                }
+                emitters.RemoveAt(i);
+                continue;
+            }
 
-                m_ActiveEmitters.RemoveAt(i);
+            // エフェクトが完全に終了したら削除
+            if (!emitter.exists)
+            {
+                Destroy(emitter.gameObject);
+                emitters.RemoveAt(i);
             }
         }
     }
 
+    private void Update()
+    {
+        CleanupEmitters(m_ActiveEmitters);
+        CleanupEmitters(m_FadingEmitters);
+    }
+
+    // オブジェクト破棄時は即時停止して後片付け
     private void OnDestroy()
     {
-        StopMagicCircle();
+        if (m_PlayMagicCircleCoroutine != null)
+        {
+            StopCoroutine(m_PlayMagicCircleCoroutine);
+            m_PlayMagicCircleCoroutine = null;
+        }
+
+        foreach (EffekseerEmitter emitter in m_ActiveEmitters)
+        {
+            if (emitter == null) continue;
+
+            emitter.Stop();
+        }
+
+        foreach (EffekseerEmitter emitter in m_FadingEmitters)
+        {
+            if (emitter == null) continue;
+
+            emitter.Stop();
+        }
+
+        m_ActiveEmitters.Clear();
+        m_FadingEmitters.Clear();
     }
 }
