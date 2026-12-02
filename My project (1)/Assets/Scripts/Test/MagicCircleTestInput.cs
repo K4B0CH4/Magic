@@ -28,7 +28,13 @@ public class MagicCircleTestInput : MonoBehaviour
             );
         }
 
-        // Xキー：魔法陣を停止
+        // Cキー：ManaとConcentrationだけ停止
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            m_MagicCircleController.StopManaAndConcentration();
+        }
+
+        // Xキー：すべて停止
         if (Input.GetKeyDown(KeyCode.X))
         {
             m_MagicCircleController.StopMagicCircle();

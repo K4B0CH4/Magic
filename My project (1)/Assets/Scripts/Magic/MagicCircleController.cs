@@ -233,6 +233,11 @@ public class MagicCircleController : MonoBehaviour
         emitters.Clear();
     }
 
+    public void StopManaAndConcentration()
+    {
+        FadeOutEmitters(m_ActiveOtherEmitters);
+    }
+
     // すべてのエフェクトをフェードアウト
     public void StopMagicCircle()
     {
