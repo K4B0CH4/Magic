@@ -98,9 +98,9 @@ public class MagicCircleController : MonoBehaviour
         EffekseerEmitter manaEmitter = CreateEmitter(
             root,
             "Mana",
-            m_MagicData.m_ManaEffect,
-            m_MagicData.m_ManaScale,
-            m_MagicData.m_ManaPlaySpeed
+            m_MagicData.m_EffectSettings.m_ManaEffect,
+            m_MagicData.m_EffectSettings.m_ManaScale,
+            m_MagicData.m_EffectSettings.m_ManaPlaySpeed
         );
 
         if (manaEmitter != null)
@@ -110,7 +110,7 @@ public class MagicCircleController : MonoBehaviour
 
         // Manaê∂ê¨å„ÅAñÇñ@êwìWäJÇ‹Ç≈ë“ã@
         int manaWaitFrames =
-            Mathf.Max(0, m_MagicData.m_ManaGenerationDurationFrames);
+            Mathf.Max(0, m_MagicData.m_EffectSettings.m_ManaGenerationDurationFrames);
 
         while (Time.frameCount - manaStartFrame < manaWaitFrames)
         {
@@ -132,7 +132,7 @@ public class MagicCircleController : MonoBehaviour
         for (int rank = 1; rank <= rankValue; rank++)
         {
             MagicEffectData effectData =
-                m_MagicData.m_EffectDataList.Find(
+                m_MagicData.m_EffectSettings.m_EffectDataList.Find(
                     data => data != null && (int)data.m_Rank == rank
                 );
 
@@ -203,9 +203,9 @@ public class MagicCircleController : MonoBehaviour
         EffekseerEmitter concentrationEmitter = CreateEmitter(
             root,
             "FlameMagicConcentration",
-            m_MagicData.m_ConcentrationEffect,
-            m_MagicData.m_ConcentrationScale,
-            m_MagicData.m_ConcentrationPlaySpeed
+            m_MagicData.m_EffectSettings.m_ConcentrationEffect,
+            m_MagicData.m_EffectSettings.m_ConcentrationScale,
+            m_MagicData.m_EffectSettings.m_ConcentrationPlaySpeed
         );
 
         if (concentrationEmitter != null)

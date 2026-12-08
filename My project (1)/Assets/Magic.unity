@@ -119,6 +119,72 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &870716017
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 870716019}
+  - component: {fileID: 870716018}
+  m_Layer: 0
+  m_Name: PlacementEffectTest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &870716018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 870716017}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 058fe345251472443a1bab3e9b111d93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlacementEffectTest
+  m_Effect: {fileID: 11400000, guid: 3acaed7f96d2cae42b7675a788329324, type: 2}
+  m_PlacementData:
+    placementType: 2
+    count: 20
+    distribution: 1
+    offset: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    lineStart: {x: 0, y: 0, z: 0}
+    lineEnd: {x: 0, y: 0, z: 5}
+    circleRadius: 0
+    circleAxis: 0
+    circleStartAngle: 0
+    circleEndAngle: 360
+    sphereRadius: 3
+    spherePolarMin: 0
+    spherePolarMax: 180
+    sphereAzimuthStart: 0
+    sphereAzimuthEnd: 360
+    positionNoise: 0
+    affectGenerationAngle: 0
+  m_Scale: 1
+  m_PlaySpeed: 1
+--- !u!4 &870716019
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 870716017}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &919426813
 GameObject:
   m_ObjectHideFlags: 0
@@ -472,14 +538,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlacementPreview
   m_PlacementData:
-    placementType: 0
-    count: 1
+    placementType: 2
+    count: 8
     distribution: 0
     offset: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0}
     lineStart: {x: 0, y: 0, z: 0}
     lineEnd: {x: 0, y: 0, z: 5}
-    circleRadius: 3
+    circleRadius: 1
     circleAxis: 2
     circleStartAngle: 0
     circleEndAngle: 360
@@ -489,7 +555,7 @@ MonoBehaviour:
     sphereAzimuthStart: 0
     sphereAzimuthEnd: 360
     positionNoise: 0
-    affectGenerationAngle: 0
+    affectGenerationAngle: 1
   m_ShowOrientation: 1
   m_AxisLength: 0.5
   m_PointSize: 0.15
@@ -518,3 +584,4 @@ SceneRoots:
   - {fileID: 967307283}
   - {fileID: 919426816}
   - {fileID: 1694851063}
+  - {fileID: 870716019}

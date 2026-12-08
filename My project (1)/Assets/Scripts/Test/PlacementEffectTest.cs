@@ -83,30 +83,22 @@ public class PlacementEffectTest : MonoBehaviour
         {
             PlacementPoint point = points[i];
 
-            GameObject effectObject =
-                new GameObject($"PlacementEffect_{i}");
-
-            effectObject.transform.SetParent(transform, true);
-
-            effectObject.transform.SetPositionAndRotation(
-                point.Position,
-                point.Rotation
-            );
-
-            effectObject.transform.localScale =
-                Vector3.one * m_Scale;
-
+            // エフェクト生成処理を呼び出す
             EffekseerEmitter emitter =
-                effectObject.AddComponent<EffekseerEmitter>();
+                PlacementEffectSpawner.Spawn(
+                    m_Effect,
+                    point,
+                    transform,
+                    m_Scale,
+                    m_PlaySpeed,
+                    $"PlacementEffect_{i}"
+                );
 
-            emitter.EmitterScale =
-                EffekseerEmitterScale.Local;
-
-            emitter.speed = m_PlaySpeed;
-
-            emitter.Play(m_Effect);
-
-            m_Emitters.Add(emitter);
+            // 生成できたエミッターを管理する
+            if (emitter != null)
+            {
+                m_Emitters.Add(emitter);
+            }
         }
 
         Debug.Log($"{points.Count}個のエフェクトを生成しました。");
