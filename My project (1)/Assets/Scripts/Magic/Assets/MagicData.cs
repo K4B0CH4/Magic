@@ -24,4 +24,6 @@ public class MagicData : ScriptableObject
     [Header("外部設定アセット")]
     public MagicEffectSettings m_EffectSettings;
 
+    [Header("配置設定アセット")]
+    public PlacementSettings m_PlacementSettings;
 }
