@@ -47,7 +47,7 @@ MonoBehaviour:
     m_MagicCircleExpandDurationFrames: 0
     m_MagicCircleScale: 1
     m_MagicCirclePlaySpeed: 1
-  - m_Rank: 0
+  - m_Rank: 5
     m_MagicCircleEffect: {fileID: 0}
     m_MagicCircleStartDelayFrames: 80
     m_MagicCircleExpandDurationFrames: 0
