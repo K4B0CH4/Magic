@@ -215,6 +215,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 555105fe80c80de4fa11ac2f5696dac5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MagicCircleTestInput
+  m_PlacementData:
+    placementType: 0
+    count: 1
+    distribution: 0
+    offset: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    lineStart: {x: 0, y: 0, z: 0}
+    lineEnd: {x: 0, y: 0, z: 5}
+    circleRadius: 3
+    circleAxis: 1
+    circleStartAngle: 0
+    circleEndAngle: 360
+    sphereRadius: 3
+    spherePolarMin: 0
+    spherePolarMax: 180
+    sphereAzimuthStart: 0
+    sphereAzimuthEnd: 360
+    positionNoise: 0
+    affectGenerationAngle: 0
 --- !u!114 &919426815
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227,7 +246,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97c219ebde4b9b84ca3280ce27e5c61e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MagicCircleController
-  m_MagicData: {fileID: 11400000, guid: 9e6219be2aa94994988256cbc3d059bb, type: 2}
+  m_MagicData: {fileID: 11400000, guid: 99835402832b193419b7b27e1f50b34b, type: 2}
   m_MagicCircleRoot: {fileID: 0}
 --- !u!4 &919426816
 Transform:

@@ -5,6 +5,9 @@ public class MagicCircleTestInput : MonoBehaviour
 {
     private MagicCircleController m_MagicCircleController;
 
+    [SerializeField]
+    private PlacementData m_PlacementData =
+    new PlacementData();
     private void Awake()
     {
         m_MagicCircleController =

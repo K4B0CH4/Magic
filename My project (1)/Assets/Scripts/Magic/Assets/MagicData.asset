@@ -18,3 +18,4 @@ MonoBehaviour:
   Speed: 5
   Range: 10
   m_EffectSettings: {fileID: 11400000, guid: 0e19000ee3a760a418801899a9354f0b, type: 2}
+  m_PlacementSettings: {fileID: 11400000, guid: 894aaa1f9421c2a469c6172ef25516a0, type: 2}
