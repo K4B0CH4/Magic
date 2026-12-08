@@ -12,9 +12,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ff14608c8d65f1408f8b1b4fa3f86a5, type: 3}
   m_Name: FlameMagic_Rank1
   m_EditorClassIdentifier: Assembly-CSharp::MagicData
-  m_MagicName: 
+  m_MagicName: Flame
   m_Attribute: 0
-  m_Rank: 0
   Power: 10
   Speed: 5
   Range: 10
+  m_ManaEffect: {fileID: 11400000, guid: 037c299d30108a3498616cd855ee3ec5, type: 2}
+  m_ManaGenerationDurationFrames: 90
+  m_ManaScale: 1
+  m_ManaPlaySpeed: 1
+  m_ConcentrationEffect: {fileID: 11400000, guid: ea9dfc02ce6ba8043a45084c5084b29b, type: 2}
+  m_ConcentrationScale: 1
+  m_ConcentrationPlaySpeed: 1
+  m_EffectDataList:
+  - m_Rank: 1
+    m_MagicCircleEffect: {fileID: 11400000, guid: 9f6fc84272563e642ba33283d4dba30d, type: 2}
+    m_MagicCircleStartDelayFrames: 0
+    m_MagicCircleExpandDurationFrames: 60
+    m_MagicCircleScale: 1
+    m_MagicCirclePlaySpeed: 1
+  - m_Rank: 2
+    m_MagicCircleEffect: {fileID: 11400000, guid: 0be67723a73e0c2439876cfc0cdeb351, type: 2}
+    m_MagicCircleStartDelayFrames: 20
+    m_MagicCircleExpandDurationFrames: 180
+    m_MagicCircleScale: 1
+    m_MagicCirclePlaySpeed: 1
+  - m_Rank: 3
+    m_MagicCircleEffect: {fileID: 11400000, guid: bf63b99e776570e46bcf6a24fd00a42f, type: 2}
+    m_MagicCircleStartDelayFrames: 40
+    m_MagicCircleExpandDurationFrames: 240
+    m_MagicCircleScale: 1
+    m_MagicCirclePlaySpeed: 1
+  - m_Rank: 4
+    m_MagicCircleEffect: {fileID: 0}
+    m_MagicCircleStartDelayFrames: 60
+    m_MagicCircleExpandDurationFrames: 0
+    m_MagicCircleScale: 1
+    m_MagicCirclePlaySpeed: 1
+  - m_Rank: 5
+    m_MagicCircleEffect: {fileID: 0}
+    m_MagicCircleStartDelayFrames: 80
+    m_MagicCircleExpandDurationFrames: 0
+    m_MagicCircleScale: 1
+    m_MagicCirclePlaySpeed: 1
