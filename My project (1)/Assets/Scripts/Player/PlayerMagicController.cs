@@ -56,10 +56,21 @@ public class PlayerMagicController : MonoBehaviour
             m_IsChanting = true;
         }
 
-        // Eキー：詠唱中の場合だけ魔法を発動
-        if (Input.GetKeyDown(KeyCode.E) && m_IsChanting)
+        // Eキー：詠唱完了・魔法発動
+        if (Input.GetKeyDown(KeyCode.E))
         {
-            m_MagicController.CompleteChanting();
+            Debug.Log("Eキー入力 / 詠唱中: " + m_IsChanting);
+
+            if (m_IsChanting)
+            {
+                m_MagicController.CompleteChanting();
+                m_IsChanting = false;
+            }
+        }
+        // Qキー：詠唱キャンセル
+        if (Input.GetKeyDown(KeyCode.Q) && m_IsChanting)
+        {
+            m_MagicController.StopMagicCircle();
             m_IsChanting = false;
         }
     }
