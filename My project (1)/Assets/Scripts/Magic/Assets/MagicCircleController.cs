@@ -36,7 +36,11 @@ public class MagicCircleController : MonoBehaviour
             Debug.LogError("MagicData‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB");
             return;
         }
-
+        if (m_MagicData.m_EffectSettings == null)
+        {
+            Debug.LogError("MagicEffectSettings‚ªİ’è‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB");
+            return;
+        }
         if (!EffekseerSystem.IsValid)
         {
             Debug.LogWarning("EffekseerSystem‚ª‰Šú‰»‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB");
