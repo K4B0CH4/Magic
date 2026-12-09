@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Effekseer;
 
-/// <summary>
+/// <summary>   
 /// 魔法エフェクトの生成を管理するクラス
 /// </summary>
 public class MagicGenerator : MonoBehaviour
@@ -10,6 +10,10 @@ public class MagicGenerator : MonoBehaviour
     [Header("魔法データ")]
     [SerializeField]
     private MagicData m_MagicData;
+
+    [Header("魔法の生成位置")]
+    [SerializeField]
+    private Transform m_MagicSpawnPoint;                                                                       
 
     // 生成した魔法エフェクトを管理
     private List<EffekseerEmitter> m_MagicEmitters =
@@ -54,11 +58,16 @@ public class MagicGenerator : MonoBehaviour
             return new List<PlacementPoint>();
         }
 
-        // 配置座標を生成
+        Transform origin = m_MagicSpawnPoint != null
+            ? m_MagicSpawnPoint
+            : transform;
+
         return PlacementGenerator.GenerateDetailed(
             placementData,
-            transform
+            origin
         );
+
+
     }
 
     /// <summary>
