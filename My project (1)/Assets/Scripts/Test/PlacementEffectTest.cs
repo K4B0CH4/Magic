@@ -12,13 +12,6 @@ public class PlacementEffectTest : MonoBehaviour
     [SerializeField]
     private MagicData m_MagicData;
 
-    [Header("エフェクト設定")]
-    [SerializeField]
-    private float m_Scale = 1.0f;
-
-    [SerializeField]
-    private float m_PlaySpeed = 1.0f;
-
     private List<EffekseerEmitter> m_Emitters =
         new List<EffekseerEmitter>();
 
@@ -45,8 +38,9 @@ public class PlacementEffectTest : MonoBehaviour
         }
 
         // エフェクトを取得
-        EffekseerEffectAsset effect =
-            m_MagicData.m_EffectSettings.m_MagicEffect;
+        EffekseerEffectAsset effect = m_MagicData.m_EffectSettings.m_MagicEffect;
+        float scale = m_MagicData.m_EffectSettings.m_MagicScale;
+        float playSpeed = m_MagicData.m_EffectSettings.m_MagicPlaySpeed;
 
         if (effect == null)
         {
@@ -112,8 +106,8 @@ public class PlacementEffectTest : MonoBehaviour
                     effect,
                     point,
                     transform,
-                    m_Scale,
-                    m_PlaySpeed,
+                    scale,
+                    playSpeed,
                     $"PlacementEffect_{i}"
                 );
 

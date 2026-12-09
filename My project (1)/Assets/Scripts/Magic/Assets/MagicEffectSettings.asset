@@ -19,7 +19,7 @@ MonoBehaviour:
   m_ConcentrationEffect: {fileID: 11400000, guid: ea9dfc02ce6ba8043a45084c5084b29b, type: 2}
   m_ConcentrationScale: 1
   m_ConcentrationPlaySpeed: 1
-  m_MagicEffect: {fileID: 0}
+  m_MagicEffect: {fileID: 11400000, guid: 3acaed7f96d2cae42b7675a788329324, type: 2}
   m_MagicScale: 1
   m_MagicPlaySpeed: 1
   m_EffectDataList:
