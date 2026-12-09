@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Effekseer;
 
-public class MagicCircleController : MonoBehaviour
+public class MagicController : MonoBehaviour
 {
     [Header("魔法データ")]
     [SerializeField]
@@ -12,6 +12,10 @@ public class MagicCircleController : MonoBehaviour
     [Header("魔法陣の生成位置")]
     [SerializeField]
     private Transform m_MagicCircleRoot;
+
+    [Header("魔法生成")]
+    [SerializeField]
+    private MagicGenerator m_MagicGenerator;
 
     // 再生中の魔法陣
     private readonly List<EffekseerEmitter> m_ActiveMagicCircleEmitters
@@ -240,6 +244,25 @@ public class MagicCircleController : MonoBehaviour
     public void StopManaAndConcentration()
     {
         FadeOutEmitters(m_ActiveOtherEmitters);
+    }
+
+    /// <summary>
+    /// 詠唱完了・魔法発動
+    /// </summary>
+    public void CompleteChanting()
+    {
+        if (m_MagicGenerator == null)
+        {
+            Debug.LogError("MagicGeneratorが設定されていません。");
+            StopManaAndConcentration();
+            return;
+        }
+
+        // 魔法を発動
+        m_MagicGenerator.GenerateMagic();
+
+        // ManaとConcentrationをフェードアウト
+        StopManaAndConcentration();
     }
 
     // すべてのエフェクトをフェードアウト

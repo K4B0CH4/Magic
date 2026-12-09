@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class MagicCircleTestInput : MonoBehaviour
 {
-    private MagicCircleController m_MagicCircleController;
+    private MagicController m_MagicCircleController;
 
     [Header("魔法データ")]
     [SerializeField]
@@ -11,7 +11,7 @@ public class MagicCircleTestInput : MonoBehaviour
     private void Awake()
     {
         m_MagicCircleController =
-            GetComponent<MagicCircleController>();
+            GetComponent<MagicController>();
 
         if (m_MagicCircleController == null)
         {
@@ -41,6 +41,12 @@ public class MagicCircleTestInput : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.X))
         {
             m_MagicCircleController.StopMagicCircle();
+        }
+
+        // Spaceキー：詠唱完了・魔法発動
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            m_MagicCircleController.CompleteChanting();
         }
     }
 }
