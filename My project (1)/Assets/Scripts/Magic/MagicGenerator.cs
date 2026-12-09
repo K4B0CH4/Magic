@@ -15,6 +15,16 @@ public class MagicGenerator : MonoBehaviour
     private List<EffekseerEmitter> m_MagicEmitters =
         new List<EffekseerEmitter>();
 
+    private List<EffekseerEmitter> m_FadingEmitters =
+    new List<EffekseerEmitter>();
+
+
+    private void Update()
+    {
+        CleanupFadingEmitters();
+    }
+
+
     /// <summary>
     /// 魔法の配置座標を取得
     /// </summary>
@@ -143,12 +153,40 @@ public class MagicGenerator : MonoBehaviour
         {
             if (emitter != null)
             {
-                emitter.Stop();
-                Destroy(emitter.gameObject);
+                // フェードアウト開始
+                emitter.SendTrigger(0);
+
+                // フェードアウト管理へ移動
+                m_FadingEmitters.Add(emitter);
             }
         }
 
+        // 再生中リストを空にする
         m_MagicEmitters.Clear();
+    }
+
+    /// <summary>
+    /// フェードアウトが完了したエフェクトを整理
+    /// </summary>
+    private void CleanupFadingEmitters()
+    {
+        for (int i = m_FadingEmitters.Count - 1; i >= 0; i--)
+        {
+            EffekseerEmitter emitter = m_FadingEmitters[i];
+
+            if (emitter == null)
+            {
+                m_FadingEmitters.RemoveAt(i);
+                continue;
+            }
+
+            // エフェクトの再生が終了したら削除
+            if (!emitter.exists)
+            {
+                Destroy(emitter.gameObject);
+                m_FadingEmitters.RemoveAt(i);
+            }
+        }
     }
 
     /// <summary>
