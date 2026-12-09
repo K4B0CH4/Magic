@@ -8,14 +8,9 @@ using Effekseer;
 /// </summary>
 public class PlacementEffectTest : MonoBehaviour
 {
-    [Header("再生するエフェクト")]
+    [Header("魔法データ")]
     [SerializeField]
-    private EffekseerEffectAsset m_Effect;
-
-    [Header("配置設定")]
-    [SerializeField]
-    private PlacementData m_PlacementData =
-        new PlacementData();
+    private MagicData m_MagicData;
 
     [Header("エフェクト設定")]
     [SerializeField]
@@ -42,9 +37,20 @@ public class PlacementEffectTest : MonoBehaviour
     /// </summary>
     private void PlayPlacementEffects()
     {
-        if (m_Effect == null)
+        if (m_MagicData == null ||
+            m_MagicData.m_EffectSettings == null)
         {
-            Debug.LogError("エフェクトが設定されていません。");
+            Debug.LogError("MagicDataまたはMagicEffectSettingsが設定されていません。");
+            return;
+        }
+
+        // エフェクトを取得
+        EffekseerEffectAsset effect =
+            m_MagicData.m_EffectSettings.m_MagicEffect;
+
+        if (effect == null)
+        {
+            Debug.LogError("魔法エフェクトが設定されていません。");
             return;
         }
 
@@ -54,13 +60,30 @@ public class PlacementEffectTest : MonoBehaviour
             return;
         }
 
-        // 配置座標を取得
+        // 魔法データの確認
+        if (m_MagicData == null)
+        {
+            Debug.LogError("MagicDataが設定されていません。");
+            return;
+        }
+
+        // 配置設定アセットの確認
+        if (m_MagicData.m_PlacementSettings == null)
+        {
+            Debug.LogError("PlacementSettingsが設定されていません。");
+            return;
+        }
+
+        // 配置データを取得
+        PlacementData placementData =
+            m_MagicData.m_PlacementSettings.m_PlacementData;
+
+        // 配置座標を生成
         List<PlacementPoint> points =
             PlacementGenerator.GenerateDetailed(
-                m_PlacementData,
+                placementData,
                 transform
             );
-
         if (points.Count == 0)
         {
             return;
@@ -86,7 +109,7 @@ public class PlacementEffectTest : MonoBehaviour
             // エフェクト生成処理を呼び出す
             EffekseerEmitter emitter =
                 PlacementEffectSpawner.Spawn(
-                    m_Effect,
+                    effect,
                     point,
                     transform,
                     m_Scale,

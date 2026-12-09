@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: PlacementSettings
   m_EditorClassIdentifier: Assembly-CSharp::PlacementSettings
   m_PlacementData:
-    placementType: 0
-    count: 1
+    placementType: 2
+    count: 10
     distribution: 0
     offset: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0}
     lineStart: {x: 0, y: 0, z: 0}
     lineEnd: {x: 0, y: 0, z: 5}
-    circleRadius: 3
-    circleAxis: 1
+    circleRadius: 0
+    circleAxis: 2
     circleStartAngle: 0
     circleEndAngle: 360
     sphereRadius: 3
@@ -30,4 +30,4 @@ MonoBehaviour:
     sphereAzimuthStart: 0
     sphereAzimuthEnd: 360
     positionNoise: 0
-    affectGenerationAngle: 0
+    affectGenerationAngle: 1
