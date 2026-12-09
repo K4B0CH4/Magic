@@ -194,6 +194,7 @@ public class MagicGenerator : MonoBehaviour
     /// </summary>
     private void OnDestroy()
     {
+        // 再生中のエフェクトを停止
         foreach (EffekseerEmitter emitter in m_MagicEmitters)
         {
             if (emitter != null)
@@ -202,6 +203,16 @@ public class MagicGenerator : MonoBehaviour
             }
         }
 
+        // フェードアウト中のエフェクトを停止
+        foreach (EffekseerEmitter emitter in m_FadingEmitters)
+        {
+            if (emitter != null)
+            {
+                emitter.Stop();
+            }
+        }
+
         m_MagicEmitters.Clear();
+        m_FadingEmitters.Clear();
     }
 }
