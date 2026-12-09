@@ -28,4 +28,7 @@ public class MagicPartDatabase : ScriptableObject
     [SerializeField]
     private List<MagicPartGroup> m_Groups
         = new List<MagicPartGroup>();
+
+    // “o˜^‚³‚ê‚Ä‚¢‚é‘®«ƒOƒ‹[ƒv‚ğæ“¾
+    public IReadOnlyList<MagicPartGroup> Groups => m_Groups;
 }
