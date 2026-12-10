@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Effekseer;
+using System.Collections;
 using static MagicGenerationPlan;
 
 /// <summary>   
@@ -24,6 +25,11 @@ public class MagicGenerator : MonoBehaviour
     [Header("魔法の生成位置")]
     [SerializeField]
     private Transform m_MagicSpawnPoint;
+
+    [Header("着弾エフェクトの設定")]
+    [SerializeField]
+    [Min(0f)]
+    private float m_ImpactEffectStopRootDelay = 0.5f;
 
     // 生成した魔法エフェクトを管理
     private List<EffekseerEmitter> m_MagicEmitters =
@@ -506,6 +512,8 @@ public class MagicGenerator : MonoBehaviour
                 emitter.transform.IsChildOf(magicRoot.transform))
             {
                 emitter.SendTrigger(0);
+                emitter.StopRoot();
+
                 m_FadingEmitters.Add(emitter);
                 m_MagicEmitters.RemoveAt(i);
             }
@@ -569,8 +577,16 @@ public class MagicGenerator : MonoBehaviour
 
                 if (emitter != null)
                 {
-                    // 再生終了後の削除管理へ登録
+                    // 削除待ちリストに登録
                     m_FadingEmitters.Add(emitter);
+
+                    // 少し再生してから発生元を停止
+                    StartCoroutine(
+                        StopRootAfterDelay(
+                            emitter,
+                            m_ImpactEffectStopRootDelay
+                        )
+                    );
                 }
             }
         }
@@ -578,5 +594,20 @@ public class MagicGenerator : MonoBehaviour
         Destroy(impactOriginObject);
 
         Debug.Log("着弾演出を生成しました。");
+    }
+
+    /// <summary>
+    /// 指定時間後にEffekseerの発生元を停止する
+    /// </summary>
+    private IEnumerator StopRootAfterDelay(
+        EffekseerEmitter emitter,
+        float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        if (emitter != null)
+        {
+            emitter.StopRoot();
+        }
     }
 }
