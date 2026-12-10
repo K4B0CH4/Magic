@@ -288,10 +288,11 @@ public static class PlacementGenerator
                 break;
 
             case PlacementAxis.Y:
-                // ‰~‚Ì²•ûŒü
-                upDirection = Vector3.up;
+                // ‰~‚Ì’†S‚©‚çŠO‘¤‚ÖŒü‚¯‚é
+                upDirection = new Vector3(
+                    cos,0f,sin
+                );
                 break;
-
             case PlacementAxis.Z:
                 // ‰~‚ÌŠOü•ûŒü
                 upDirection = new Vector3(

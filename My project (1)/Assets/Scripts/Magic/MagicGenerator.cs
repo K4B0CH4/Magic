@@ -11,9 +11,18 @@ public class MagicGenerator : MonoBehaviour
     [SerializeField]
     private MagicData m_MagicData;
 
+    [Header("魔法パーツデータベース")]
+    [SerializeField]
+    private MagicPartDatabase m_PartDatabase;
+
+    [Header("魔法生成プラン")]
+    [SerializeField]
+    private MagicGenerationPlan m_GenerationPlan
+        = new MagicGenerationPlan();
+
     [Header("魔法の生成位置")]
     [SerializeField]
-    private Transform m_MagicSpawnPoint;                                                                       
+    private Transform m_MagicSpawnPoint;
 
     // 生成した魔法エフェクトを管理
     private List<EffekseerEmitter> m_MagicEmitters =
@@ -22,6 +31,9 @@ public class MagicGenerator : MonoBehaviour
     private List<EffekseerEmitter> m_FadingEmitters =
     new List<EffekseerEmitter>();
 
+    // 生成した魔法Rootを管理
+private List<GameObject> m_MagicRoots =
+    new List<GameObject>();
 
     private void Update()
     {
@@ -154,23 +166,35 @@ public class MagicGenerator : MonoBehaviour
     }
 
     /// <summary>
-    /// 生成した魔法エフェクトを停止・削除
+    /// 生成した魔法エフェクトを停止する
     /// </summary>
     public void StopMagic()
     {
+        // 魔法全体の移動を停止
+        foreach (GameObject magicRoot in m_MagicRoots)
+        {
+            if (magicRoot == null)
+                continue;
+
+            MagicMovementController controller =
+                magicRoot.GetComponent<MagicMovementController>();
+
+            if (controller != null)
+            {
+                controller.enabled = false;
+            }
+        }
+
+        // エフェクトのフェードアウト開始
         foreach (EffekseerEmitter emitter in m_MagicEmitters)
         {
             if (emitter != null)
             {
-                // フェードアウト開始
                 emitter.SendTrigger(0);
-
-                // フェードアウト管理へ移動
                 m_FadingEmitters.Add(emitter);
             }
         }
 
-        // 再生中リストを空にする
         m_MagicEmitters.Clear();
     }
 
@@ -194,6 +218,27 @@ public class MagicGenerator : MonoBehaviour
             {
                 Destroy(emitter.gameObject);
                 m_FadingEmitters.RemoveAt(i);
+            }
+
+
+        }
+
+        // エフェクトがすべて消えたRootを削除
+        for (int i = m_MagicRoots.Count - 1; i >= 0; i--)
+        {
+            GameObject magicRoot = m_MagicRoots[i];
+
+            if (magicRoot == null)
+            {
+                m_MagicRoots.RemoveAt(i);
+                continue;
+            }
+
+            // 子エフェクトが残っていなければRootを削除
+            if (magicRoot.transform.childCount == 0)
+            {
+                Destroy(magicRoot);
+                m_MagicRoots.RemoveAt(i);
             }
         }
     }
@@ -223,5 +268,150 @@ public class MagicGenerator : MonoBehaviour
 
         m_MagicEmitters.Clear();
         m_FadingEmitters.Clear();
+    }
+
+    /// <summary>
+    /// Part IDから魔法パーツを検索する
+    /// </summary>
+    private MagicPartData FindPartData(string partId)
+    {
+        if (m_PartDatabase == null)
+        {
+            Debug.LogError(
+                "MagicPartDatabaseが設定されていません。"
+            );
+            return null;
+        }
+
+        if (string.IsNullOrEmpty(partId))
+        {
+            Debug.LogWarning("Part IDが指定されていません。");
+            return null;
+        }
+
+        // 全属性グループから検索
+        foreach (MagicPartGroup group in m_PartDatabase.Groups)
+        {
+            if (group == null || group.m_Parts == null)
+            {
+                continue;
+            }
+
+            foreach (MagicPartData part in group.m_Parts)
+            {
+                if (part != null && part.m_PartId == partId)
+                {
+                    return part;
+                }
+            }
+        }
+
+        Debug.LogWarning(
+            $"魔法パーツが見つかりません。Part ID: {partId}"
+        );
+
+        return null;
+    }
+
+    /// <summary>
+    /// 生成プランに従って魔法を生成する
+    /// </summary>
+    public void GenerateMagicFromPlan()
+    {
+        if (!EffekseerSystem.IsValid)
+        {
+            Debug.LogWarning(
+                "EffekseerSystemが初期化されていません。"
+            );
+            return;
+        }
+
+        if (m_GenerationPlan == null ||
+            m_GenerationPlan.m_Parts == null ||
+            m_GenerationPlan.m_Parts.Count == 0)
+        {
+            Debug.LogWarning("魔法生成プランが空です。");
+            return;
+        }
+
+        Transform origin = m_MagicSpawnPoint != null
+            ? m_MagicSpawnPoint
+            : transform;
+
+        // 魔法全体を管理するRootを生成
+        GameObject magicRoot = new GameObject("GeneratedMagic");
+
+        magicRoot.transform.SetPositionAndRotation(
+            origin.position,
+            origin.rotation
+        );
+
+        // 移動制御を追加
+        MagicMovementController movementController =
+            magicRoot.AddComponent<MagicMovementController>();
+
+        movementController.Initialize(
+            m_GenerationPlan.m_Movement,
+            origin.forward
+        );
+        int generatedCount = 0;
+
+        // 生成プランの各パーツを処理
+        for (int i = 0; i < m_GenerationPlan.m_Parts.Count; i++)
+        {
+            MagicPartInstruction instruction =
+                m_GenerationPlan.m_Parts[i];
+
+            if (instruction == null)
+                continue;
+
+            // パーツデータを検索
+            MagicPartData part =
+                FindPartData(instruction.m_PartId);
+
+            if (part == null || part.m_Effect == null)
+                continue;
+
+            if (instruction.m_Placement == null)
+                continue;
+
+            // 配置位置と回転を計算
+            List<PlacementPoint> points =
+                PlacementGenerator.GenerateDetailed(
+                    instruction.m_Placement,
+                    origin
+                );
+
+            // エフェクトを生成
+            for (int j = 0; j < points.Count; j++)
+            {
+                EffekseerEmitter emitter =
+                    PlacementEffectSpawner.Spawn(
+                        part.m_Effect,
+                        points[j],
+                        magicRoot.transform,
+                        part.m_DefaultScale,
+                        part.m_DefaultPlaySpeed,
+                        $"{part.m_PartId}_{i}_{j}"
+                    );
+
+                if (emitter != null)
+                {
+                    m_MagicEmitters.Add(emitter);
+
+                    movementController.RegisterPart(
+                        emitter.transform,
+                        instruction.m_DirectionMode,
+                        Vector3.up
+                    );
+
+                    generatedCount++;
+                }
+            }
+        }
+
+        Debug.Log(
+            $"{generatedCount}個の魔法パーツを生成しました。"
+        );
     }
 }

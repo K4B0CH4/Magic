@@ -24,12 +24,11 @@ public class MagicGeneratorTestInput : MonoBehaviour
             return;
         }
 
-        // Fキー：魔法生成
+        // Fキー：生成プランに従って魔法を生成
         if (Input.GetKeyDown(KeyCode.F))
         {
-            m_MagicGenerator.GenerateMagic();
+            m_MagicGenerator.GenerateMagicFromPlan();
         }
-
         // Gキー：魔法停止
         if (Input.GetKeyDown(KeyCode.G))
         {
