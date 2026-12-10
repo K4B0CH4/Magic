@@ -44,32 +44,4 @@ MonoBehaviour:
       m_DefaultScale: 1
       m_DefaultPlaySpeed: 1
   - m_Attribute: 1
-    m_Parts:
-    - m_PartId: 
-      m_PartName: 
-      m_Description: 
-      m_PartType: 0
-      m_Effect: {fileID: 0}
-      m_DefaultScale: 1
-      m_DefaultPlaySpeed: 1
-    - m_PartId: 
-      m_PartName: 
-      m_Description: 
-      m_PartType: 0
-      m_Effect: {fileID: 0}
-      m_DefaultScale: 1
-      m_DefaultPlaySpeed: 1
-    - m_PartId: 
-      m_PartName: 
-      m_Description: 
-      m_PartType: 0
-      m_Effect: {fileID: 0}
-      m_DefaultScale: 1
-      m_DefaultPlaySpeed: 1
-    - m_PartId: 
-      m_PartName: 
-      m_Description: 
-      m_PartType: 0
-      m_Effect: {fileID: 0}
-      m_DefaultScale: 1
-      m_DefaultPlaySpeed: 1
+    m_Parts: []
