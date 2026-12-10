@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Effekseer;
+using static MagicGenerationPlan;
 
 /// <summary>   
 /// 魔法エフェクトの生成を管理するクラス
@@ -32,8 +33,8 @@ public class MagicGenerator : MonoBehaviour
     new List<EffekseerEmitter>();
 
     // 生成した魔法Rootを管理
-private List<GameObject> m_MagicRoots =
-    new List<GameObject>();
+    private List<GameObject> m_MagicRoots =
+        new List<GameObject>();
 
     private void Update()
     {
@@ -340,6 +341,7 @@ private List<GameObject> m_MagicRoots =
 
         // 魔法全体を管理するRootを生成
         GameObject magicRoot = new GameObject("GeneratedMagic");
+        m_MagicRoots.Add(magicRoot);
 
         magicRoot.transform.SetPositionAndRotation(
             origin.position,
@@ -354,6 +356,23 @@ private List<GameObject> m_MagicRoots =
             m_GenerationPlan.m_Movement,
             origin.forward
         );
+
+        // 衝突判定用のRigidbody
+        Rigidbody rb = magicRoot.AddComponent<Rigidbody>();
+        rb.isKinematic = true;
+        rb.useGravity = false;
+
+        // 衝突判定用のSphereCollider
+        SphereCollider hitCollider =
+            magicRoot.AddComponent<SphereCollider>();
+
+        hitCollider.isTrigger = true;
+        hitCollider.radius =
+            m_GenerationPlan.m_Movement.m_HitRadius;
+
+        // 衝突検知コンポーネント
+        magicRoot.AddComponent<MagicImpactDetector>();
+
         int generatedCount = 0;
 
         // 生成プランの各パーツを処理
@@ -361,6 +380,13 @@ private List<GameObject> m_MagicRoots =
         {
             MagicPartInstruction instruction =
                 m_GenerationPlan.m_Parts[i];
+
+            // 魔法生成時に発動するパーツだけを処理
+            if (instruction.m_ActivationTiming !=
+                MagicPartActivationTiming.OnCast)
+            {
+                continue;
+            }
 
             if (instruction == null)
                 continue;
@@ -413,5 +439,30 @@ private List<GameObject> m_MagicRoots =
         Debug.Log(
             $"{generatedCount}個の魔法パーツを生成しました。"
         );
+    }
+
+    /// <summary>
+    /// 生成済み魔法の移動方向を変更する
+    /// </summary>
+    public void SetMoveDirection(Vector3 direction)
+    {
+        if (direction.sqrMagnitude < 0.0001f)
+        {
+            return;
+        }
+
+        foreach (GameObject magicRoot in m_MagicRoots)
+        {
+            if (magicRoot == null)
+                continue;
+
+            MagicMovementController controller =
+                magicRoot.GetComponent<MagicMovementController>();
+
+            if (controller != null)
+            {
+                controller.SetMoveDirection(direction);
+            }
+        }
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using static MagicGenerationPlan;
 
 /// <summary>
 /// 移動方向に対するエフェクトの向き
@@ -34,6 +35,11 @@ public class MagicMovementSettings
     [Header("移動速度")]
     [Min(0f)]
     public float m_Speed = 5f;
+
+    [Header("衝突判定")]
+    [Min(0.01f)]
+    public float m_HitRadius = 0.5f;
+
 }
 
 /// <summary>
@@ -52,6 +58,10 @@ public class MagicPartInstruction
     [Header("移動方向との向き")]
     public MagicPartDirectionMode m_DirectionMode
     = MagicPartDirectionMode.Default;
+
+    [Header("発動タイミング")]
+    public MagicPartActivationTiming m_ActivationTiming
+    = MagicPartActivationTiming.OnCast;
 }
 
 /// <summary>
@@ -67,5 +77,14 @@ public class MagicGenerationPlan
     [Header("魔法全体の移動")]
     public MagicMovementSettings m_Movement
     = new MagicMovementSettings();
+
+    /// <summary>
+    /// 魔法パーツの発動タイミング
+    /// </summary>
+    public enum MagicPartActivationTiming
+    {
+        OnCast,   // 魔法の生成時
+        OnImpact  // 着弾・衝突時
+    }
 }
 

@@ -24,6 +24,9 @@ public class MagicGeneratorTestInput : MonoBehaviour
             return;
         }
 
+        // カメラの向きを魔法の移動方向に反映
+        Camera mainCamera = Camera.main;
+
         // Fキー：生成プランに従って魔法を生成
         if (Input.GetKeyDown(KeyCode.F))
         {
