@@ -370,8 +370,15 @@ public class MagicGenerator : MonoBehaviour
         hitCollider.radius =
             m_GenerationPlan.m_Movement.m_HitRadius;
 
-        // 衝突検知コンポーネント
-        magicRoot.AddComponent<MagicImpactDetector>();
+        // 衝突検知を追加
+        MagicImpactDetector impactDetector =
+            magicRoot.AddComponent<MagicImpactDetector>();
+
+        // 衝突イベントをMagicGeneratorに通知
+        impactDetector.OnImpact += (point, normal) =>
+        {
+            HandleMagicImpact(magicRoot, point, normal);
+        };
 
         int generatedCount = 0;
 
@@ -464,5 +471,112 @@ public class MagicGenerator : MonoBehaviour
                 controller.SetMoveDirection(direction);
             }
         }
+    }
+
+    /// <summary>
+    /// 魔法が着弾したときの処理
+    /// </summary>
+    private void HandleMagicImpact(
+        GameObject magicRoot,
+        Vector3 impactPoint,
+        Vector3 impactNormal)
+    {
+        if (magicRoot == null || m_GenerationPlan == null)
+            return;
+
+        // 魔法の移動と衝突判定を停止
+        MagicMovementController movement =
+            magicRoot.GetComponent<MagicMovementController>();
+
+        if (movement != null)
+            movement.enabled = false;
+
+        Collider hitCollider =
+            magicRoot.GetComponent<Collider>();
+
+        if (hitCollider != null)
+            hitCollider.enabled = false;
+
+        // 衝突した魔法のエフェクトをフェードアウト
+        for (int i = m_MagicEmitters.Count - 1; i >= 0; i--)
+        {
+            EffekseerEmitter emitter = m_MagicEmitters[i];
+
+            if (emitter != null &&
+                emitter.transform.IsChildOf(magicRoot.transform))
+            {
+                emitter.SendTrigger(0);
+                m_FadingEmitters.Add(emitter);
+                m_MagicEmitters.RemoveAt(i);
+            }
+        }
+
+        // 着弾位置と向きを設定
+        if (impactNormal.sqrMagnitude < 0.0001f)
+            impactNormal = -magicRoot.transform.forward;
+
+        impactNormal.Normalize();
+
+        Vector3 up = Mathf.Abs(
+            Vector3.Dot(impactNormal, Vector3.up)
+        ) > 0.99f ? Vector3.forward : Vector3.up;
+
+        GameObject impactOriginObject =
+            new GameObject("MagicImpactOrigin");
+
+        Transform impactOrigin = impactOriginObject.transform;
+
+        impactOrigin.SetPositionAndRotation(
+            impactPoint,
+            Quaternion.LookRotation(impactNormal, up)
+        );
+
+        // OnImpactのパーツを生成
+        for (int i = 0; i < m_GenerationPlan.m_Parts.Count; i++)
+        {
+            MagicPartInstruction instruction =
+                m_GenerationPlan.m_Parts[i];
+
+            if (instruction == null ||
+                instruction.m_ActivationTiming !=
+                MagicPartActivationTiming.OnImpact)
+                continue;
+
+            MagicPartData part =
+                FindPartData(instruction.m_PartId);
+
+            if (part == null || part.m_Effect == null ||
+                instruction.m_Placement == null)
+                continue;
+
+            List<PlacementPoint> points =
+                PlacementGenerator.GenerateDetailed(
+                    instruction.m_Placement,
+                    impactOrigin
+                );
+
+            for (int j = 0; j < points.Count; j++)
+            {
+                EffekseerEmitter emitter =
+                    PlacementEffectSpawner.Spawn(
+                        part.m_Effect,
+                        points[j],
+                        null,
+                        part.m_DefaultScale,
+                        part.m_DefaultPlaySpeed,
+                        $"Impact_{part.m_PartId}_{i}_{j}"
+                    );
+
+                if (emitter != null)
+                {
+                    // 再生終了後の削除管理へ登録
+                    m_FadingEmitters.Add(emitter);
+                }
+            }
+        }
+
+        Destroy(impactOriginObject);
+
+        Debug.Log("着弾演出を生成しました。");
     }
 }
