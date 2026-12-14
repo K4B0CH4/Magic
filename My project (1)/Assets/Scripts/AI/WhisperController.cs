@@ -14,7 +14,7 @@ public class WhisperController : MonoBehaviour
 
     [SerializeField]
     private string m_ModelPath =
-        "LocalAI/Whisper/models/ggml-small.bin";
+        "LocalAI/Whisper/models/ggml-medium.bin";
 
     [SerializeField]
     private string m_AudioPath =
@@ -56,6 +56,7 @@ public class WhisperController : MonoBehaviour
                 $"-m \"{modelPath}\" " +
                 $"-f \"{audioPath}\" " +
                 "-l ja -t 8 -nt -otxt " +
+                "--prompt \"これは日本語の魔法の詠唱です。、炎よ、火よ、水よ、雷よ、土よ、風よ、光よ、闇よ。ファイア、ウォーター、ライトニング、魔法、魔力、詠唱。\" " +
                 $"-of \"{outputPrefix}\"",
             WorkingDirectory = Path.GetDirectoryName(exePath),
             UseShellExecute = false,

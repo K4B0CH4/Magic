@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.IO;
+using System.Threading.Tasks;
 
 /// <summary>
 /// マイク録音の動作確認用クラス
@@ -10,10 +11,19 @@ public class MicrophoneRecorderTest : MonoBehaviour
     [SerializeField]
     [Min(1)]
     private int m_MaxRecordingSeconds = 10;
-
+    
     [SerializeField]
     [Min(8000)]
     private int m_RequestedFrequency = 16000;
+
+    [Header("詠唱解析")]
+    [SerializeField]
+    private MagicPartDatabase m_PartDatabase;
+
+    private MagicChantAnalyzer m_ChantAnalyzer =
+        new MagicChantAnalyzer();
+
+    private bool m_IsProcessing;
 
     // 録音中の音声
     private AudioClip m_CurrentRecordingClip;
@@ -177,13 +187,13 @@ public class MicrophoneRecorderTest : MonoBehaviour
 
         SaveRecordingAsWav();
 
-        // Whisperで音声を文字起こし
+        // Whisperで文字起こしして詠唱を解析
         WhisperController whisperController =
             GetComponent<WhisperController>();
 
         if (whisperController != null)
         {
-            _ = whisperController.TranscribeAsync();
+            _ = ProcessChantAsync(whisperController);
         }
         else
         {
@@ -310,5 +320,55 @@ public class MicrophoneRecorderTest : MonoBehaviour
         }
 
         Debug.Log("WAV保存完了: " + path);
+    }
+
+    /// <summary>
+    /// 音声認識結果を魔法の構成に変換する
+    /// </summary>
+    private async Task ProcessChantAsync(
+        WhisperController whisperController)
+    {
+        if (m_IsProcessing)
+            return;
+
+        m_IsProcessing = true;
+
+        try
+        {
+            // Whisperで文字起こし
+            string chant =
+                await whisperController.TranscribeAsync();
+
+            if (string.IsNullOrWhiteSpace(chant))
+            {
+                Debug.LogWarning("詠唱を認識できませんでした。");
+                return;
+            }
+
+            // 詠唱文を解析
+            MagicGenerationPlan plan =
+                m_ChantAnalyzer.Analyze(
+                    chant,
+                    m_PartDatabase
+                );
+
+            if (plan == null || plan.m_Parts.Count == 0)
+            {
+                Debug.LogWarning("魔法生成プランを作成できませんでした。");
+                return;
+            }
+
+            // 解析結果を表示
+            foreach (MagicPartInstruction instruction in plan.m_Parts)
+            {
+                Debug.Log(
+                    $"選択された魔法パーツ：{instruction.m_PartId}"
+                );
+            }
+        }
+        finally
+        {
+            m_IsProcessing = false;
+        }
     }
 }
