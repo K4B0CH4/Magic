@@ -392,7 +392,10 @@ public class MagicGenerator : MonoBehaviour
         for (int i = 0; i < m_GenerationPlan.m_Parts.Count; i++)
         {
             MagicPartInstruction instruction =
-                m_GenerationPlan.m_Parts[i];
+               m_GenerationPlan.m_Parts[i];
+
+            // nullチェックを先に行う
+            if (instruction == null) continue;
 
             // 魔法生成時に発動するパーツだけを処理
             if (instruction.m_ActivationTiming !=
@@ -400,9 +403,6 @@ public class MagicGenerator : MonoBehaviour
             {
                 continue;
             }
-
-            if (instruction == null)
-                continue;
 
             // パーツデータを検索
             MagicPartData part =
