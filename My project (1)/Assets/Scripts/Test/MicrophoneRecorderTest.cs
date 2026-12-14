@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.IO;
 
 /// <summary>
 /// マイク録音の動作確認用クラス
@@ -174,6 +175,23 @@ public class MicrophoneRecorderTest : MonoBehaviour
 
         m_CurrentRecordingClip = null;
 
+        SaveRecordingAsWav();
+
+        // Whisperで音声を文字起こし
+        WhisperController whisperController =
+            GetComponent<WhisperController>();
+
+        if (whisperController != null)
+        {
+            _ = whisperController.TranscribeAsync();
+        }
+        else
+        {
+            Debug.LogError(
+                "WhisperControllerがPlayerに設定されていません。"
+            );
+        }
+
         float duration =
             RecordedSamples / (float)RecordingFrequency;
 
@@ -192,5 +210,105 @@ public class MicrophoneRecorderTest : MonoBehaviour
         {
             StopRecording();
         }
+    }
+
+    /// <summary>
+    /// 録音データをWAVファイルとして保存する
+    /// </summary>
+    private void SaveRecordingAsWav()
+    {
+        if (RecordedClip == null ||
+            RecordedSamples <= 0 ||
+            RecordingFrequency <= 0)
+        {
+            Debug.LogError("保存できる録音データがありません。");
+            return;
+        }
+
+        int channels = RecordedClip.channels;
+        int frames = Mathf.Clamp(
+            RecordedSamples,
+            0,
+            RecordedClip.samples
+        );
+
+        float[] samples =
+            new float[RecordedClip.samples * channels];
+
+        if (!RecordedClip.GetData(samples, 0))
+        {
+            Debug.LogError("録音データの取得に失敗しました。");
+            return;
+        }
+
+        float peak = 0f;
+        double sumSquares = 0.0;
+
+        int sampleCount = frames * channels;
+
+        for (int i = 0; i < sampleCount; i++)
+        {
+            float value = samples[i];
+
+            peak = Mathf.Max(peak, Mathf.Abs(value));
+            sumSquares += value * value;
+        }
+
+        float rms = sampleCount > 0
+            ? Mathf.Sqrt((float)(sumSquares / sampleCount))
+            : 0f;
+
+        Debug.Log($"録音音量確認：Peak={peak:F6}, RMS={rms:F6}");
+        string projectRoot =
+            Directory.GetParent(Application.dataPath).FullName;
+
+        string directory = Path.Combine(
+            projectRoot,
+            "LocalAI",
+            "Whisper"
+        );
+
+        Directory.CreateDirectory(directory);
+
+        string path = Path.Combine(directory, "input.wav");
+
+        int dataSize = frames * channels * 2;
+
+        using (FileStream stream =
+            new FileStream(path, FileMode.Create))
+        using (BinaryWriter writer =
+            new BinaryWriter(stream))
+        {
+            writer.Write(System.Text.Encoding.ASCII.GetBytes("RIFF"));
+            writer.Write(36 + dataSize);
+            writer.Write(System.Text.Encoding.ASCII.GetBytes("WAVE"));
+
+            writer.Write(System.Text.Encoding.ASCII.GetBytes("fmt "));
+            writer.Write(16);
+            writer.Write((short)1);
+            writer.Write((short)channels);
+            writer.Write(RecordingFrequency);
+            writer.Write(RecordingFrequency * channels * 2);
+            writer.Write((short)(channels * 2));
+            writer.Write((short)16);
+
+            writer.Write(System.Text.Encoding.ASCII.GetBytes("data"));
+            writer.Write(dataSize);
+
+            for (int i = 0; i < frames * channels; i++)
+            {
+                float value = Mathf.Clamp(samples[i], -1f, 1f);
+
+                short pcm = (short)Mathf.RoundToInt(
+                    value < 0f
+                        ? value * 32768f
+                        : value * 32767f
+                );
+
+                writer.Write(pcm);
+            }
+        }
+
+        Debug.Log("WAV保存完了: " + path);
     }
 }

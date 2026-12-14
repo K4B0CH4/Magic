@@ -202,7 +202,7 @@ MonoBehaviour:
         placementType: 0
         count: 1
         distribution: 0
-        offset: {x: 0, y: -0.5, z: 0}
+        offset: {x: 0, y: 0, z: 0.1}
         rotation: {x: 0, y: 0, z: 0}
         lineStart: {x: 0, y: 0, z: 0}
         lineEnd: {x: 0, y: 0, z: 0}
@@ -224,7 +224,7 @@ MonoBehaviour:
         placementType: 0
         count: 1
         distribution: 0
-        offset: {x: 0, y: -0.5, z: 0}
+        offset: {x: 0, y: 0, z: 0.2}
         rotation: {x: 0, y: 0, z: 0}
         lineStart: {x: 0, y: 0, z: 0}
         lineEnd: {x: 0, y: 0, z: 0}
@@ -633,6 +633,8 @@ GameObject:
   - component: {fileID: 1380961816}
   - component: {fileID: 1380961815}
   - component: {fileID: 1380961817}
+  - component: {fileID: 1380961818}
+  - component: {fileID: 1380961819}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -725,6 +727,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMagicController
   m_MagicController: {fileID: 919426817}
+--- !u!114 &1380961818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380961812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 869859488ab8fa949b3fa0f9e44920b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MicrophoneRecorderTest
+  m_MaxRecordingSeconds: 10
+  m_RequestedFrequency: 16000
+--- !u!114 &1380961819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1380961812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33777020f16f8664f872f79421aa46fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WhisperController
+  m_WhisperExePath: LocalAI/Whisper/whisper-bin-x64/Release/whisper-cli.exe
+  m_ModelPath: LocalAI/Whisper/models/ggml-small.bin
+  m_AudioPath: LocalAI/Whisper/input.wav
 --- !u!1 &1384550170
 GameObject:
   m_ObjectHideFlags: 0
