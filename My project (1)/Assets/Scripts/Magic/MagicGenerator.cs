@@ -582,7 +582,7 @@ public class MagicGenerator : MonoBehaviour
 
                     // ­‚µÄ¶‚µ‚Ä‚©‚ç”­¶Œ³‚ğ’â~
                     StartCoroutine(
-                        StopRootAfterDelay(
+                        SendStopTriggerAfterDelay(
                             emitter,
                             m_ImpactEffectStopRootDelay
                         )
@@ -599,7 +599,7 @@ public class MagicGenerator : MonoBehaviour
     /// <summary>
     /// w’èŠÔŒã‚ÉEffekseer‚Ì”­¶Œ³‚ğ’â~‚·‚é
     /// </summary>
-    private IEnumerator StopRootAfterDelay(
+    private IEnumerator SendStopTriggerAfterDelay(
         EffekseerEmitter emitter,
         float delay)
     {
@@ -607,6 +607,7 @@ public class MagicGenerator : MonoBehaviour
 
         if (emitter != null)
         {
+            emitter.SendTrigger(0);
             emitter.StopRoot();
         }
     }
