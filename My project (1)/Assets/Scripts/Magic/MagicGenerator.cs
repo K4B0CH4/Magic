@@ -296,6 +296,12 @@ public class MagicGenerator : MonoBehaviour
             return null;
         }
 
+        if (m_GenerationPlan.m_Movement == null)
+        {
+            Debug.LogWarning("魔法の移動設定がありません。");
+            return null;
+        }
+
         // 全属性グループから検索
         foreach (MagicPartGroup group in m_PartDatabase.Groups)
         {
